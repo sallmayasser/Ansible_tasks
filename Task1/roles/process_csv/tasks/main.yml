@@ -1,0 +1,26 @@
+---
+- name: Ensure imports folder exists
+  file:
+    path: "{{ tmp_dir }}/imports"
+    state: directory
+
+- name: Copy processing script
+  copy:
+    dest: "{{ tmp_dir }}/imports/{{ processing_script }}"
+    mode: '0755'
+    content: |
+      #!/usr/bin/env python3
+      import sys, csv
+      infile = sys.argv[1]
+      outfile = sys.argv[2]
+      with open(infile) as f, open(outfile, 'w') as o:
+          for line in f:
+              o.write(line.strip() + "\n")
+
+- name: Process all CSV files
+  when: export_method == "csv"
+  shell: |
+    for f in {{ tmp_dir }}/imports/*.csv; do
+      {{ tmp_dir }}/imports/{{ processing_script }} "$f" "$f.processed"
+      mv "$f.processed" "$f"
+    done

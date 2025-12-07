@@ -1,0 +1,4 @@
+---
+- name: notify admin
+  debug:
+    msg: "Resource usage report generated for {{ inventory_hostname }} at {{ ansible_date_time.iso8601 }}"

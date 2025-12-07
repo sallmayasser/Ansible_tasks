@@ -1,0 +1,8 @@
+---
+- name: Get top Memory consuming processes
+  shell: "ps -eo pid,comm,pmem --sort=-pmem | head -n {{ top_n + 1 }}"
+  register: mem_result
+
+- name: Set Memory data
+  set_fact:
+    mem_processes: "{{ mem_result.stdout_lines[1:] }}"  # skip header

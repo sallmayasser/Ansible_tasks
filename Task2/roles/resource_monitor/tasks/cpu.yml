@@ -1,0 +1,8 @@
+---
+- name: Get top CPU consuming processes
+  shell: "ps -eo pid,comm,pcpu --sort=-pcpu | head -n {{ top_n + 1 }}"
+  register: cpu_result
+
+- name: Set CPU data
+  set_fact:
+    cpu_processes: "{{ cpu_result.stdout_lines[1:] }}"  # skip header

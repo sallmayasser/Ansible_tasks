@@ -1,0 +1,4 @@
+dest_db_host: 192.168.160.146
+dest_db_user: root
+dest_db_pass: "password"
+dest_db_name: perf_test

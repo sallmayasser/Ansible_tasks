@@ -1,0 +1,12 @@
+---
+- name: Include CPU monitoring
+  include_tasks: cpu.yml
+
+- name: Include Memory monitoring
+  include_tasks: memory.yml
+
+- name: Generate resource report
+  template:
+    src: resource_report.j2
+    dest: "{{ report_file }}"
+  notify: notify admin

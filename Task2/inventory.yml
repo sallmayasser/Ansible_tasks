@@ -1,0 +1,11 @@
+all:
+  hosts:
+    vm1:
+      ansible_host: 127.0.0.1
+      ansible_user: root
+      ansible_ssh_private_key_file: /home/salma/.ssh/id_ansible_host
+
+    vm2:
+      ansible_host: 192.168.160.146
+      ansible_user: root
+      ansible_ssh_private_key_file: /home/salma/.ssh/id_ansible

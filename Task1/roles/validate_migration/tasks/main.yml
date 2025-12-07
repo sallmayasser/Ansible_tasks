@@ -1,0 +1,13 @@
+---
+- name: Validate destination row counts
+  when: validate_row_counts
+  shell: >
+    mysql -u{{ dest_db_user }} -p'{{ dest_db_pass }}' -N -e
+    "SELECT TABLE_NAME, TABLE_ROWS
+     FROM information_schema.tables
+     WHERE table_schema='{{ dest_db_name }}';"
+  register: dest_counts
+
+- name: Show validation summary
+  debug:
+    msg: "Row counts from destination: {{ dest_counts.stdout }}"

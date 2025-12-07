@@ -1,0 +1,30 @@
+---
+- name: Export tables from source MySQL
+  hosts: db_source
+  roles:
+    - export_mysql
+
+- name: Transfer files to destination servers
+  hosts: db_dest
+  roles:
+    - transfer_files
+
+- name: Process CSV files on destination
+  hosts: db_dest
+  roles:
+    - process_csv
+
+- name: Import tables into destination MySQL
+  hosts: db_dest
+  roles:
+    - import_mysql
+
+- name: Validate data migration
+  hosts: db_dest
+  roles:
+    - validate_migration
+
+- name: Cleanup temp files
+  hosts: all
+  roles:
+    - cleanup

@@ -1,0 +1,18 @@
+---
+- name: Import SQL dumps into destination MySQL
+  when: export_method == "mysqldump"
+  shell: |
+    for sql in {{ tmp_dir }}/imports/*.sql.gz; do
+      gzip -dc "$sql" | mysql -u{{ dest_db_user }} -p'{{ dest_db_pass }}' {{ dest_db_name }}
+    done
+
+- name: Import CSV using LOAD DATA
+  when: export_method == "csv"
+  shell: |
+    for csv in {{ tmp_dir }}/imports/*.csv; do
+      table=$(basename "$csv" .csv)
+      mysql -u{{ dest_db_user }} -p'{{ dest_db_pass }}' {{ dest_db_name }} \
+      -e "LOAD DATA LOCAL INFILE '$csv'
+          INTO TABLE $table
+          FIELDS TERMINATED BY ',' LINES TERMINATED BY '\n';"
+    done

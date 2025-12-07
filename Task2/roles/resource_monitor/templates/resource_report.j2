@@ -1,0 +1,12 @@
+Resource Monitoring Report for {{ inventory_hostname }}
+Generated on {{ ansible_date_time.iso8601 }}
+
+Top {{ top_n }} CPU-consuming processes:
+{% for line in cpu_processes %}
+{{ line }}
+{% endfor %}
+
+Top {{ top_n }} Memory-consuming processes:
+{% for line in mem_processes %}
+{{ line }}
+{% endfor %}

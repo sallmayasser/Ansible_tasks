@@ -1,0 +1,4 @@
+---
+- name: compute_checksums
+  shell: >
+    md5sum {{ tmp_dir }}/exports/* > {{ tmp_dir }}/exports/checksums.txt

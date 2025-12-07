@@ -1,0 +1,5 @@
+# thresholds for alerting if needed
+cpu_threshold: 80
+mem_threshold: 80
+top_n: 5  # number of top processes to display
+report_file: "/tmp/resource_report_{{ inventory_hostname }}.txt"

@@ -1,0 +1,27 @@
+---
+- name: Get row count for {{ table }}
+  shell: >
+    mysql -u{{ source_db_user }} -p'{{ source_db_pass }}'
+    "SELECT COUNT(*) FROM {{ source_db_name }}.{{ table }}"
+  register: count
+  changed_when: false
+
+- name: Save row count
+  set_fact:
+    "src_count_{{ table }}": "{{ count.stdout | int }}"
+
+- name: Export table {{ table }} using mysqldump
+  when: export_method == "mysqldump"
+  shell: >
+    mysqldump -h {{ source_db_host }} -u{{ source_db_user }} -p'{{ source_db_pass }}'
+    --single-transaction --quick --skip-lock-tables
+    {{ source_db_name }} {{ table }} | gzip > {{ tmp_dir }}/exports/{{ table }}.sql.gz
+  notify: compute_checksums
+
+- name: Export table {{ table }} to CSV
+  when: export_method == "csv"
+  shell: >
+    mysql -h {{ source_db_host }} -u{{ source_db_user }} -p'{{ source_db_pass }}'
+    -e "SELECT * FROM {{ source_db_name }}.{{ table }}"
+    | sed 's/\t/,/g' | gzip > {{ tmp_dir }}/exports/{{ table }}.csv.gz
+  notify: compute_checksums

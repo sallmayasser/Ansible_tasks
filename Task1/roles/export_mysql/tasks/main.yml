@@ -1,0 +1,12 @@
+---
+- name: Create export directories on source
+  file:
+    path: "{{ tmp_dir }}/exports"
+    state: directory
+    mode: '0755'
+
+- name: Export each table from source MySQL
+  include_tasks: export_table.yml
+  loop: "{{ export_tables }}"
+  loop_control:
+    loop_var: table

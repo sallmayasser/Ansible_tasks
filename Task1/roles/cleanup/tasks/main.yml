@@ -1,0 +1,6 @@
+---
+- name: Cleanup tmp files on destination hosts
+  when: cleanup_after
+  file:
+    path: "{{ tmp_dir }}"
+    state: absent

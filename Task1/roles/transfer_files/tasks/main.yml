@@ -1,0 +1,26 @@
+---
+---
+# - name: Synchronize export directory to controller
+#   synchronize:
+#     src: "{{ tmp_dir }}/exports/"
+#     dest: "/tmp/controller_exports/{{ inventory_hostname }}/"
+#     mode: pull
+#     rsync_opts: "{{ synchronize_opts.split() }}"
+
+
+- name: Ensure imports directory exists
+  file:
+    path: "{{ tmp_dir }}/imports/"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  become: yes
+
+- name: Transfer export files from controller to destination hosts
+  synchronize:
+    src: "{{ tmp_dir }}/exports/"
+    dest: "{{ tmp_dir }}/imports/"
+    mode: push
+    rsync_opts: "{{ synchronize_opts.split() }}"
+  become: yes
