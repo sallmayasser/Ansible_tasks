@@ -4,16 +4,10 @@ processing_script: process_csv.py
 
 # Export/import options
 export_method: mysqldump        # mysqldump | csv
-use_rsync: true
 synchronize_opts:  "--partial --archive --verbose"
-
-# Processing options
-run_processing: true
-process_date_format: false       # set true if date format normalization needed
 
 # Validation
 validate_row_counts: true
-validate_md5: true
 
 # Cleanup
 cleanup_after: true
